@@ -14,6 +14,7 @@
   <a href="https://crogent.codela.in/demo"><strong>Try the live demo</strong></a> ·
   <a href="https://raw.githubusercontent.com/Dhanushgunji/crogent/main/media/crogent.mp4">Watch the 15-second film</a> ·
   <a href="#quickstart">Run locally</a> ·
+  <a href="#github-action">GitHub Action</a> ·
   <a href="https://crogent.codela.in/docs/quickstart">Docs</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python">Python SDK</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-examples">Examples</a>
@@ -23,6 +24,7 @@
   <a href="https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb"><img alt="Open the order check in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml"><img alt="Quickstart and documentation checks" src="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml/badge.svg?branch=main"></a>
   <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
+  <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml"><img alt="Action tests" src="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml/badge.svg?branch=main"></a>
 </p>
 
 <picture>
@@ -77,6 +79,22 @@ Preview  crogent.verification = passed
 **Try breaking it.** Change the reference in the `inspect_order` call to `ORD-9999`. All three checks should fail even though another order was confirmed.
 
 If this helped you catch a false confirmation, star this repository or [share a scenario](https://github.com/Dhanushgunji/crogent/issues/new/choose) with fictional data.
+
+## GitHub Action
+
+After your test writes `result.json`, verify the order before continuing to deployment. This step expects an `order` object with exactly the two fields shown.
+
+```yaml
+- uses: Dhanushgunji/crogent@v1
+  with:
+    check: json
+    path: result.json
+    field: order
+    equals: '{"ref":"ORD-4121","status":"confirmed"}'
+    typed: 'true'
+```
+
+Mismatches and unavailable evidence fail the step by default. No Crogent key required. [Action reference](docs/github-action.md) · [Runnable workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml)
 
 ## Explore Crogent
 

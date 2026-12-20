@@ -1,5 +1,7 @@
 # Integrations
 
+Use the [GitHub Action](github-action.md) to verify a local artifact before the next CI/CD step.
+
 | Claim | SDK helper | Evidence to compare |
 | --- | --- | --- |
 | Order confirmed | `db_row` | Order reference and status |
