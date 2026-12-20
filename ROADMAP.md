@@ -2,6 +2,7 @@
 
 ## Available to try
 
+- [Check SQLite rows, JSON fields and files offline](README.md#run-the-offline-cli).
 - [Explore sample runs in the browser](https://crogent.codela.in/demo).
 - [Build checks with the Python SDK](https://github.com/Dhanushgunji/crogent-python).
 - [Reproduce order, payment and refund cases offline](https://github.com/Dhanushgunji/crogent-examples).

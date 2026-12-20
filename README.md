@@ -33,6 +33,25 @@ In **run #7**, the agent promised delivery in 30 minutes. The order never reache
 
 ## Quickstart
 
+### Run the offline CLI
+
+With Python 3.9+, install the [Crogent CLI and SDK](https://github.com/Dhanushgunji/crogent-python/releases/tag/v0.7.0) in a virtual environment and run the built-in demo.
+
+```sh
+python -m pip install https://github.com/Dhanushgunji/crogent-python/releases/download/v0.7.0/crogent-0.7.0-py3-none-any.whl
+crogent demo
+```
+
+You'll see the order fail twice and then pass. To check your own SQLite database, replace the sample path and fields below. Crogent reads the database locally and requires every condition to match the same row.
+
+```sh
+crogent sqlite shop.db --table orders --where ref=ORD-4121 --where status=confirmed
+```
+
+[Check JSON, files or CI exit codes](https://github.com/Dhanushgunji/crogent-python#check-your-own-evidence)
+
+### Preview a Langfuse score
+
 Try the [interactive notebook](https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb) with **Runtime → Run all**, or run the same example locally with Python 3.9+ and Git in a fresh virtual environment. No Crogent account or API keys required.
 
 ```sh
