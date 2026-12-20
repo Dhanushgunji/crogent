@@ -1,0 +1,108 @@
+name: Verify action
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Prepare local records
+        shell: python
+        run: |
+          import sqlite3
+          from pathlib import Path
+          Path("test receipt.json").write_text('{"payments":[{"amount":10000}]}')
+          db = sqlite3.connect("shop.db")
+          db.execute("CREATE TABLE orders(ref TEXT, status TEXT)")
+          db.execute("INSERT INTO orders VALUES ('A','pending'),('B','confirmed')")
+          db.commit()
+          db.close()
+      - uses: ./
+        id: amount
+        with:
+          check: json
+          path: test receipt.json
+          field: payments.0.amount
+          equals: '10000'
+          typed: 'true'
+      - uses: ./
+        id: string
+        continue-on-error: true
+        with:
+          check: json
+          path: test receipt.json
+          field: payments.0.amount
+          equals: '10000'
+      - uses: ./
+        id: row
+        with:
+          check: sqlite
+          path: shop.db
+          table: orders
+          where: |
+            ref=B
+            status=confirmed
+      - uses: ./
+        id: mixed
+        continue-on-error: true
+        with:
+          check: sqlite
+          path: shop.db
+          table: orders
+          where: |
+            ref=A
+            status=confirmed
+      - uses: ./
+        id: receipt
+        with:
+          check: file
+          path: test receipt.json
+      - uses: ./
+        id: missing
+        continue-on-error: true
+        with:
+          check: file
+          path: missing.pdf
+      - uses: ./
+        id: unavailable
+        continue-on-error: true
+        with:
+          check: json
+          path: absent.json
+          field: id
+          equals: A
+      - uses: ./
+        id: outside
+        continue-on-error: true
+        with:
+          check: file
+          path: ../outside
+      - name: Assert verdicts and step outcomes
+        shell: bash
+        env:
+          RESULTS: ${{ toJSON(steps) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          steps = json.loads(os.environ["RESULTS"])
+          for group, status, code in [
+              ("amount row receipt", "passed", "0"),
+              ("string mixed missing", "failed", "1"),
+              ("unavailable outside", "error", "2"),
+          ]:
+              for name in group.split():
+                  step = steps[name]
+                  assert step["outcome"] == ("success" if code == "0" else "failure"), name
+                  assert step["outputs"]["status"] == status, name
+                  assert step["outputs"]["exit-code"] == code, name
+          PY

@@ -1,0 +1,50 @@
+name: Crogent Verification
+description: Verify JSON fields, SQLite rows and files before deployment. Stop the workflow when evidence is missing or does not match.
+author: CodeLA
+branding:
+  icon: check-circle
+  color: gray-dark
+inputs:
+  check:
+    description: "Evidence type: json, sqlite or file"
+    required: true
+  path:
+    description: Evidence file relative to the workspace
+    required: true
+  field:
+    description: Dotted JSON field, including zero-based array indexes
+  equals:
+    description: Expected string or JSON literal when typed is true
+  typed:
+    description: Parse equals as JSON
+    default: 'false'
+  table:
+    description: SQLite table name
+  where:
+    description: SQLite column=value conditions, one per line, all matching one row
+outputs:
+  status:
+    description: passed, failed or error
+    value: ${{ steps.verify.outputs.status }}
+  exit-code:
+    description: "0 for match, 1 for mismatch, 2 for verification error"
+    value: ${{ steps.verify.outputs.exit_code }}
+runs:
+  using: composite
+  steps:
+    - name: Verify local evidence
+      id: verify
+      shell: bash
+      env:
+        CHECK_TYPE: ${{ inputs.check }}
+        CHECK_PATH: ${{ inputs.path }}
+        CHECK_FIELD: ${{ inputs.field }}
+        CHECK_EQUALS: ${{ inputs.equals }}
+        CHECK_TYPED: ${{ inputs.typed }}
+        CHECK_TABLE: ${{ inputs.table }}
+        CHECK_WHERE: ${{ inputs.where }}
+      run: python -I "$GITHUB_ACTION_PATH/action/verify.py"
+    - name: Require matching evidence
+      if: steps.verify.outputs.status != 'passed'
+      shell: bash
+      run: exit 1
