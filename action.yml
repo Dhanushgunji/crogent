@@ -1,5 +1,5 @@
-name: Crogent verification
-description: Check a local JSON field, SQLite row or file before the next pipeline step.
+name: Crogent Verification
+description: Verify JSON fields, SQLite rows and files before deployment. Stop the workflow when evidence is missing or does not match.
 author: CodeLA
 branding:
   icon: check-circle
