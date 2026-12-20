@@ -13,11 +13,15 @@
 <p align="center">
   <a href="https://crogent.codela.in/demo"><strong>Try the live demo</strong></a> ·
   <a href="https://raw.githubusercontent.com/Dhanushgunji/crogent/main/media/crogent.mp4">Watch the 15-second film</a> ·
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="docs/integrations.md">Integrations</a> ·
+  <a href="#quickstart">Run locally</a> ·
   <a href="https://crogent.codela.in/docs/quickstart">Docs</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python">Python SDK</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-examples">Examples</a>
+</p>
+
+<p align="center">
+  <a href="https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb"><img alt="Open the order check in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+  <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml"><img alt="Quickstart and documentation checks" src="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml/badge.svg?branch=main"></a>
 </p>
 
 <picture>
@@ -27,33 +31,41 @@
 
 In **run #7**, the agent promised delivery in 30 minutes. The order never reached the database. The receipt is missing and the tracking link returns 404. Open the [interactive demo](https://crogent.codela.in/demo) to compare a failed run with a passing one.
 
-## Start here
+## Quickstart
+
+Try the [interactive notebook](https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb) with **Runtime → Run all**, or run the same example locally with Python 3.9+ and Git in a fresh virtual environment. No Crogent account or API keys required.
+
+```sh
+git clone --depth 1 https://github.com/Dhanushgunji/crogent.git
+cd crogent
+python -m pip install -r requirements.txt
+python first_check.py
+```
+
+The agent says **“Order ORD-4121 is confirmed.”** Watch what changes as the shop writes the order.
+
+```text
+ORD-4121  missing     failed
+ORD-4121  pending     failed
+ORD-4121  confirmed   passed
+Preview  crogent.verification = failed
+Preview  crogent.verification = passed
+```
+
+[The script](first_check.py) builds a real SDK check, compares the reference and status in a local SQLite table and previews two Langfuse scores with a mock client. It never contacts either service. [Connect a test workspace](docs/integrations.md#record-a-test-order) to run hosted verification.
+
+**Try breaking it.** Change the reference in the `inspect_order` call to `ORD-9999`. All three checks should fail even though another order was confirmed.
+
+If this helped you catch a false confirmation, star this repository or [share a scenario](https://github.com/Dhanushgunji/crogent/issues/new/choose) with fictional data.
+
+## Explore Crogent
 
 | Goal | Where to go |
 | --- | --- |
-| See a missing order become a confirmed one | [Run the SQLite walkthrough offline](https://github.com/Dhanushgunji/crogent-examples#try-it-locally) |
+| Add a verification score to an existing trace | [Connect Langfuse](docs/langfuse.md) |
 | Check a payment or refund with fictional data | [Try the Stripe and Razorpay examples](https://github.com/Dhanushgunji/crogent-examples/blob/main/examples/payments.py) |
 | Connect a Python agent | [Install the SDK](https://github.com/Dhanushgunji/crogent-python#installation) · [Choose an integration](docs/integrations.md) |
 | Understand the data flow | [Architecture and verification lifecycle](docs/architecture.md) |
-
-## Quickstart
-
-Install the Python SDK with Python 3.9+ and Git.
-
-```sh
-python -m pip install git+https://github.com/Dhanushgunji/crogent-python.git
-```
-
-Define the evidence you expect to find. This example runs locally.
-
-```python
-import crogent
-
-order = crogent.db_row("shop", "orders", {"ref": "ORD-4121", "status": "confirmed"})
-print(order)
-```
-
-This builds a check definition. To run it, [connect a workspace](docs/integrations.md) with a configured data source. Matching the status as well as the reference catches an order that exists but is still pending.
 
 ## Reading the outcome
 
@@ -63,6 +75,7 @@ This builds a check definition. To run it, [connect a workspace](docs/integratio
 | Failed | Compare the original claim with the missing or mismatched record. |
 | Pending | Wait for the system to finish processing, then check the same reference. |
 | Error | Resolve the evidence source or access problem before drawing conclusions. |
+| Unchecked | Add an evidence check before relying on the claim. |
 
 ## Follow a failure
 
@@ -90,7 +103,7 @@ Run #3 now passes. Rechecking reads the evidence again without placing a second 
 
 ## Project status
 
-Hosted verification is in [early access](https://crogent.codela.in/waitlist). The [SDK](https://github.com/Dhanushgunji/crogent-python) and [examples](https://github.com/Dhanushgunji/crogent-examples) are MIT licensed. This repository contains product documentation, media and community discussions through issues. The verification service and dashboard source are private.
+Hosted verification is in [early access](https://crogent.codela.in/waitlist). The [SDK](https://github.com/Dhanushgunji/crogent-python) and [examples](https://github.com/Dhanushgunji/crogent-examples) are MIT licensed. This repository contains the quickstart, product documentation and media. The verification service and dashboard source are private.
 
 [Public roadmap](ROADMAP.md) · [Request an integration](https://github.com/Dhanushgunji/crogent/issues/new/choose) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
