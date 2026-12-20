@@ -8,7 +8,7 @@
 
 <h1 align="center">Did the order go through?</h1>
 
-<p align="center">Crogent checks what an agent told a customer against what happened in your systems.</p>
+<p align="center">Crogent checks agent claims against JSON, SQLite and files. Run it locally or block a deployment when the evidence doesn’t match.</p>
 
 <p align="center">
   <a href="https://crogent.codela.in/demo"><strong>Try the live demo</strong></a> ·
@@ -26,6 +26,35 @@
   <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
   <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml"><img alt="Action tests" src="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml/badge.svg?branch=main"></a>
 </p>
+
+## GitHub Action
+
+A checkout test can succeed while the order is still pending. After your test writes `result.json`, add this step to verify the order before deployment.
+
+```yaml
+- uses: Dhanushgunji/crogent@v1.0.1
+  id: evidence
+  with:
+    check: json
+    path: result.json
+    field: order
+    equals: '{"ref":"ORD-4121","status":"confirmed"}'
+    typed: 'true'
+```
+
+This checks the entire `order` object, including its field names. Crogent reads evidence on the runner. No account or API key is required.
+
+| Example run | Decision | Next step |
+| --- | --- | --- |
+| [Confirmed order](https://github.com/Dhanushgunji/crogent-examples/actions/runs/50610234502) | `passed` · 0 | Runs |
+| [Pending order](https://github.com/Dhanushgunji/crogent-examples/actions/runs/50610248901) | `failed` · 1 | Skipped |
+| [Missing JSON source](https://github.com/Dhanushgunji/crogent-examples/actions/runs/50610252126) | `error` · 2 | Skipped |
+
+Use the `status` and `exit-code` outputs in a reporting step. The runner needs Bash, Python 3.9+, pip and PyPI access.
+
+[GitHub Marketplace](https://github.com/marketplace/actions/crogent-verification) · [All inputs and outputs](docs/github-action.md) · [Copy a complete workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml)
+
+## Inspect a failed order
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/dark-3-failed.webp">
@@ -79,22 +108,6 @@ Preview  crogent.verification = passed
 **Try breaking it.** Change the reference in the `inspect_order` call to `ORD-9999`. All three checks should fail even though another order was confirmed.
 
 If this helped you catch a false confirmation, star this repository or [share a scenario](https://github.com/Dhanushgunji/crogent/issues/new/choose) with fictional data.
-
-## GitHub Action
-
-After your test writes `result.json`, verify the order before continuing to deployment. This step expects an `order` object with exactly the two fields shown.
-
-```yaml
-- uses: Dhanushgunji/crogent@v1
-  with:
-    check: json
-    path: result.json
-    field: order
-    equals: '{"ref":"ORD-4121","status":"confirmed"}'
-    typed: 'true'
-```
-
-Mismatches and unavailable evidence fail the step by default. No Crogent key required. [Action reference](docs/github-action.md) · [Runnable workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml)
 
 ## Explore Crogent
 
