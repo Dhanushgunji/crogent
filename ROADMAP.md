@@ -4,7 +4,7 @@
 
 - [Explore sample runs in the browser](https://crogent.codela.in/demo).
 - [Build checks with the Python SDK](https://github.com/Dhanushgunji/crogent-python).
-- [Reproduce order, payment and refund cases offline](https://github.com/Dhanushgunji/crogent-cookbook).
+- [Reproduce order, payment and refund cases offline](https://github.com/Dhanushgunji/crogent-examples).
 
 ## Early access
 
@@ -17,7 +17,7 @@ These ideas are open for discussion. They have no committed release dates.
 | Proposal | Question for teams |
 | --- | --- |
 | Provider sandbox walkthroughs | Which payment state is hardest to reproduce in your test environment? |
-| More cookbook scenarios | Which booking, fulfillment or cancellation failure should we demonstrate next? |
+| More scenarios | Which booking, fulfillment or cancellation failure should we demonstrate next? |
 | Additional language clients | Which runtime do your agents use? |
 
 [Share a use case](https://github.com/Dhanushgunji/crogent/issues/new/choose) with fictional data or add context to an existing issue.
