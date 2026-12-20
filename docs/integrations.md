@@ -11,7 +11,7 @@
 
 ## Record a test order
 
-Install the [Python SDK](https://github.com/Dhanushgunji/crogent-python#installation). Use a test workspace with the named source `shop` and an `orders` table containing `ref` and `status`. Supply the workspace URL and key through your environment. Keep provider credentials on the verification server.
+Install the [Python SDK](https://pypi.org/project/crogent/) with `pip install crogent`. Use a test workspace with the named source `shop` and an `orders` table containing `ref` and `status`. Supply the workspace URL and key through your environment. Keep provider credentials on the verification server.
 
 ```python
 import os

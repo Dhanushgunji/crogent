@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb"><img alt="Open the order check in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml"><img alt="Quickstart and documentation checks" src="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml/badge.svg?branch=main"></a>
+  <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
 </p>
 
 <picture>
@@ -35,10 +36,10 @@ In **run #7**, the agent promised delivery in 30 minutes. The order never reache
 
 ### Run the offline CLI
 
-With Python 3.9+, install the [Crogent CLI and SDK](https://github.com/Dhanushgunji/crogent-python/releases/tag/v0.7.0) in a virtual environment and run the built-in demo.
+With Python 3.9+, install the [Crogent CLI and SDK](https://pypi.org/project/crogent/) in a virtual environment and run the built-in demo.
 
 ```sh
-python -m pip install https://github.com/Dhanushgunji/crogent-python/releases/download/v0.7.0/crogent-0.7.0-py3-none-any.whl
+pip install crogent
 crogent demo
 ```
 
@@ -57,7 +58,7 @@ Try the [interactive notebook](https://colab.research.google.com/github/Dhanushg
 ```sh
 git clone --depth 1 https://github.com/Dhanushgunji/crogent.git
 cd crogent
-python -m pip install -r requirements.txt
+pip install crogent
 python first_check.py
 ```
 

@@ -15,12 +15,11 @@ def cell(kind, text):
 
 
 source = (root / "first_check.py").read_text(encoding="utf-8-sig")
-install = (root / "requirements.txt").read_text(encoding="utf-8-sig").strip()
 cell("markdown", """# Did the order go through?
 An agent said **ORD-4121 is confirmed**. Run all cells to see what the order table says.
 
 The first cell downloads the public Python SDK. Everything else runs in memory with fictional data. No Crogent workspace, provider credentials or language model required.""")
-cell("code", f'%pip install -q "{install}"')
+cell("code", "%pip install crogent")
 cell("markdown", """## 1. Look for the right order
 The SDK defines the check. A small SQLite example compares the fields locally in place of the hosted verifier. A different order is already confirmed. Then our order appears as pending and finally becomes confirmed.""")
 cell("code", source[:source.index("def preview_score")])
