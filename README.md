@@ -24,6 +24,7 @@
   <a href="https://colab.research.google.com/github/Dhanushgunji/crogent/blob/main/first_check.ipynb"><img alt="Open the order check in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml"><img alt="Quickstart and documentation checks" src="https://github.com/Dhanushgunji/crogent/actions/workflows/docs.yml/badge.svg?branch=main"></a>
   <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
+  <a href="https://github.com/marketplace/actions/crogent-verification"><img alt="Crogent Verification on GitHub Marketplace" src="https://img.shields.io/github/v/release/Dhanushgunji/crogent.svg?label=GitHub%20Marketplace&amp;logo=github&amp;color=24292f"></a>
   <a href="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml"><img alt="Action tests" src="https://github.com/Dhanushgunji/crogent/actions/workflows/action.yml/badge.svg?branch=main"></a>
 </p>
 

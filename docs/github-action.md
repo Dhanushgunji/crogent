@@ -1,5 +1,7 @@
 # Crogent for GitHub Actions
 
+<a href="https://github.com/marketplace/actions/crogent-verification"><img alt="Crogent Verification on GitHub Marketplace" src="https://img.shields.io/github/v/release/Dhanushgunji/crogent.svg?label=GitHub%20Marketplace&amp;logo=github&amp;color=24292f"></a>
+
 Check a test result before publishing an artifact or deploying a service. The action runs the [Crogent CLI](https://pypi.org/project/crogent/) locally on the runner. No hosted workspace, model key or write permission is required.
 
 ## First run
@@ -18,7 +20,7 @@ jobs:
       - name: Produce a sample record
         run: |
           echo '{"order":{"ref":"ORD-4121","status":"confirmed"}}' > result.json
-      - uses: Dhanushgunji/crogent@v1
+      - uses: Dhanushgunji/crogent@v1.0.1
         id: evidence
         with:
           check: json
@@ -34,7 +36,7 @@ Replace the producer with your test or an artifact download. Use checkout first 
 ## Other checks
 
 ```yaml
-- uses: Dhanushgunji/crogent@v1
+- uses: Dhanushgunji/crogent@v1.0.1
   with:
     check: sqlite
     path: build/shop.db
@@ -42,7 +44,7 @@ Replace the producer with your test or an artifact download. Use checkout first 
     where: |
       ref=ORD-4121
       status=confirmed
-- uses: Dhanushgunji/crogent@v1
+- uses: Dhanushgunji/crogent@v1.0.1
   with:
     check: file
     path: build/receipts/ORD-4121.pdf
